@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.netgraph</groupId>
+    <artifactId>NetGraph</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>NetGraph</name>
+    <description>NetGraph - Estructuras de datos y algoritmos con JavaFX</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+        <javafx.version>21.0.5</javafx.version>
+        <!-- Clase con main() que NetBeans / exec / javafx-maven-plugin ejecutan -->
+        <exec.mainClass>com.netgraph.Launcher</exec.mainClass>
+    </properties>
+
+    <!-- Repositorio local con la libreria del libro (sourcecode.jar) -->
+    <repositories>
+        <repository>
+            <id>libreria-local</id>
+            <url>file:///${project.basedir}/lib-repo</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <!-- Libreria: Data Structures and Algorithms in Java 6th Ed (net.datastructures, dsaj.*) -->
+        <dependency>
+            <groupId>net.datastructures</groupId>
+            <artifactId>dsaj-sourcecode</artifactId>
+            <version>6.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <!-- Ejecutar con: mvn clean javafx:run -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>com.netgraph.Launcher</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
